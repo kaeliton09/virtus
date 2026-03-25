@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRTUS — Agência de Marketing Imobiliário</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #104037;
+    --green-mid: #16594D;
+    --green-light: #2D403E;
+    --black: #000D09;
+    --gray: #D9D9D9;
+    --accent: #1aff8c;
+    --white: #f5f5f0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(26,255,140,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(180deg, rgba(0,13,9,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Bungee', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent) !important;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--black) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 40%, rgba(22,89,77,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(16,64,55,0.2) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,255,140,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,255,140,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bungee', cursive;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--white);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title .green { color: var(--accent); }
+
+  .hero-title .outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 480px;
+    line-height: 1.7;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-ctas {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 1rem 2.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26,255,140,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Bungee', cursive;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 0.3rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: slideRight 2s infinite;
+  }
+  @keyframes slideRight { 0% { left: -100%; } 100% { left: 100%; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 8rem 4rem; position: relative; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bungee', cursive;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+    color: var(--white);
+  }
+
+  /* PROBLEMA */
+  #problema {
+    background: linear-gradient(180deg, var(--black) 0%, #040f0d 100%);
+    border-top: 1px solid rgba(26,255,140,0.08);
+  }
+
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .problema-items { display: flex; flex-direction: column; gap: 0; }
+
+  .problema-item {
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .problema-item.visible { opacity: 1; transform: translateX(0); }
+
+  .problema-num {
+    font-family: 'Bungee', cursive;
+    font-size: 1rem;
+    color: var(--accent);
+    opacity: 0.4;
+    min-width: 2rem;
+    padding-top: 2px;
+  }
+
+  .problema-text h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+  }
+  .problema-text p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+  .problema-visual {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(26,255,140,0.15);
+    animation: pulseRing 4s ease-in-out infinite;
+  }
+  .p-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+  .p-ring:nth-child(2) { width: 300px; height: 300px; animation-delay: 0.5s; border-color: rgba(26,255,140,0.09); }
+  .p-ring:nth-child(3) { width: 400px; height: 400px; animation-delay: 1s; border-color: rgba(26,255,140,0.05); }
+
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.5; }
+  }
+
+  .p-center {
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, var(--green-mid), var(--green-deep));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-shadow: 0 0 40px rgba(26,255,140,0.2);
+  }
+  .p-center svg { width: 40px; height: 40px; stroke: var(--accent); }
+
+  /* SOLUÇÃO / SERVIÇOS */
+  #servicos {
+    background: var(--green-deep);
+    border-top: 1px solid rgba(26,255,140,0.12);
+  }
+
+  .servicos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(26,255,140,0.08);
+  }
+
+  .servico-card {
+    background: var(--green-deep);
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: background 0.4s;
+  }
+  .servico-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 0;
+    background: linear-gradient(180deg, transparent, rgba(26,255,140,0.06));
+    transition: height 0.4s;
+  }
+  .servico-card:hover { background: var(--green-mid); }
+  .servico-card:hover::before { height: 100%; }
+
+  .servico-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+  }
+
+  .servico-num {
+    font-family: 'Bungee', cursive;
+    font-size: 4rem;
+    color: rgba(26,255,140,0.06);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .servico-card:hover .servico-num { color: rgba(26,255,140,0.12); }
+
+  .servico-card h3 {
+    font-family: 'Bungee', cursive;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+  }
+  .servico-card p { font-size: 0.82rem; color: rgba(213,213,213,0.7); line-height: 1.65; font-weight: 300; }
+
+  .servico-arrow {
+    position: absolute;
+    bottom: 1.5rem; right: 1.5rem;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translate(-4px, 4px);
+  }
+  .servico-card:hover .servico-arrow { opacity: 1; transform: translate(0, 0); }
+
+  /* MÉTODO */
+  #metodo {
+    background: var(--black);
+    border-top: 1px solid rgba(26,255,140,0.08);
+    overflow: hidden;
+  }
+
+  .metodo-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .metodo-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .metodo-step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .metodo-step:hover { padding-left: 0.5rem; }
+
+  .step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 20px;
+  }
+  .step-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--green-mid);
+    background: transparent;
+    transition: background 0.3s, border-color 0.3s;
+    flex-shrink: 0;
+  }
+  .metodo-step:hover .step-dot { background: var(--accent); border-color: var(--accent); }
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    margin-top: 4px;
+  }
+
+  .step-content h4 {
+    font-family: 'Bungee', cursive;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    letter-spacing: 1px;
+  }
+  .step-content p { font-size: 0.83rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+  .metodo-visual {
+    position: relative;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-container {
+    position: relative;
+    width: 320px; height: 320px;
+  }
+
+  .wheel-svg {
+    width: 100%; height: 100%;
+    animation: rotateSlow 30s linear infinite;
+  }
+  @keyframes rotateSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  .wheel-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .wheel-center-label {
+    font-family: 'Bungee', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .wheel-center-sub {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--gray);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  /* DIFERENCIAIS */
+  #diferenciais {
+    background: linear-gradient(135deg, #040f0d 0%, var(--green-deep) 100%);
+    border-top: 1px solid rgba(26,255,140,0.08);
+  }
+
+  .dif-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .dif-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(26,255,140,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .dif-card.visible { opacity: 1; transform: translateY(0); }
+  .dif-card:hover { border-color: rgba(26,255,140,0.35); transform: translateY(-4px); }
+
+  .dif-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.4s;
+  }
+  .dif-card:hover::before { height: 100%; }
+
+  .dif-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .dif-card h3 { font-family: 'Bungee', cursive; font-size: 1rem; color: var(--white); margin-bottom: 0.6rem; letter-spacing: 1px; }
+  .dif-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.65; font-weight: 300; }
+
+  /* SOBRE */
+  #sobre {
+    background: var(--black);
+    border-top: 1px solid rgba(26,255,140,0.08);
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .sobre-text p {
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+  .sobre-text strong { color: var(--white); font-weight: 700; }
+
+  .sobre-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+  .valor-tag {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(26,255,140,0.25);
+    color: var(--accent);
+    transition: background 0.3s;
+  }
+  .valor-tag:hover { background: rgba(26,255,140,0.08); }
+
+  .sobre-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(26,255,140,0.08);
+  }
+
+  .arq-block {
+    padding: 2rem;
+    background: var(--black);
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .arq-block:hover { border-color: var(--accent); background: rgba(16,64,55,0.3); }
+  .arq-block h4 {
+    font-family: 'Bungee', cursive;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+  }
+  .arq-block p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; font-weight: 300; }
+
+  /* CTA */
+  #cta {
+    background: var(--green-deep);
+    text-align: center;
+    padding: 10rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(26,255,140,0.12);
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(26,255,140,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-marquee-wrap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.04;
+  }
+  .cta-marquee {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    font-family: 'Bungee', cursive;
+    font-size: 10rem;
+    color: var(--accent);
+    padding-top: 0;
+  }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  #cta h2 {
+    font-family: 'Bungee', cursive;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  #cta h2 span { color: var(--accent); }
+
+  #cta p {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 450px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-actions { position: relative; z-index: 1; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(26,255,140,0.08);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bungee', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+
+  .footer-copy { font-size: 0.75rem; letter-spacing: 1px; color: rgba(213,213,213,0.4); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* NOISE overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .problema-grid, .metodo-container, .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .servicos-grid { grid-template-columns: 1fr 1fr; }
+    .dif-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; flex-direction: row; }
+    .hero-scroll { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .p-ring:nth-child(3) { display: none; }
+    .servicos-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    #cta { padding: 6rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">VIRT<span>U</span>S</a>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cta" class="nav-cta">Falar com a Virtus</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <p class="hero-tag">▸ Agência de Marketing Imobiliário</p>
+
+  <h1 class="hero-title">
+    SEU PERFIL<br>
+    <span class="outline">DIGITAL</span><br>
+    <span class="green">VENDE.</span>
+  </h1>
+
+  <p class="hero-sub">Transformamos corretores e imobiliárias em autoridades digitais que convertem presença em vendas reais — com estratégia, estética e performance.</p>
+
+  <div class="hero-ctas">
+    <a href="#cta" class="btn-primary">Quero Resultados</a>
+    <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">360°</div>
+      <div class="stat-label">Método Virtus</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Soluções integradas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">GO</div>
+      <div class="stat-label">Referência em Goiás</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <p class="section-label reveal">↳ O problema</p>
+  <h2 class="section-title reveal">POR QUE VOCÊ<br>NÃO SE DESTACA?</h2>
+
+  <div class="problema-grid">
+    <div class="problema-items">
+      <div class="problema-item">
+        <span class="problema-num">01</span>
+        <div class="problema-text">
+          <h4>Falta de estratégia digital</h4>
+          <p>Postar sem método não gera resultado. A maioria dos corretores investe tempo sem retorno porque não tem uma estratégia por trás.</p>
+        </div>
+      </div>
+      <div class="problema-item">
+        <span class="problema-num">02</span>
+        <div class="problema-text">
+          <h4>Visual sem identidade</h4>
+          <p>Conteúdo amador transmite amadorismo. Sem uma identidade visual sólida, sua autoridade no mercado é zero.</p>
+        </div>
+      </div>
+      <div class="problema-item">
+        <span class="problema-num">03</span>
+        <div class="problema-text">
+          <h4>Investimento sem retorno</h4>
+          <p>Tráfego pago mal gerenciado queima dinheiro. Leads chegam mas não convertem — e o problema raramente é o anúncio.</p>
+        </div>
+      </div>
+      <div class="problema-item">
+        <span class="problema-num">04</span>
+        <div class="problema-text">
+          <h4>Invisível na concorrência</h4>
+          <p>O mercado imobiliário é disputado. Sem diferenciação real, você compete só por preço — e perde para quem tem mais verba.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="problema-visual">
+      <div class="p-ring"></div>
+      <div class="p-ring"></div>
+      <div class="p-ring"></div>
+      <div class="p-center">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="servicos-header">
+    <div>
+      <p class="section-label reveal">↳ Soluções</p>
+      <h2 class="section-title reveal">O QUE A<br>VIRTUS ENTREGA</h2>
+    </div>
+    <a href="#cta" class="btn-ghost reveal">Ver todos os planos</a>
+  </div>
+
+  <div class="servicos-grid">
+    <div class="servico-card">
+      <span class="servico-num">01</span>
+      <svg class="servico-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"/>
+      </svg>
+      <h3>CRIAÇÃO DE<br>CONTEÚDO</h3>
+      <p>Posts e stories estratégicos que constroem autoridade e engajam o público certo no momento certo.</p>
+      <div class="servico-arrow">→</div>
+    </div>
+
+    <div class="servico-card">
+      <span class="servico-num">02</span>
+      <svg class="servico-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+      </svg>
+      <h3>IDENTIDADE<br>VISUAL</h3>
+      <p>Design premium que transmite profissionalismo e eleva a percepção de valor da sua marca imobiliária.</p>
+      <div class="servico-arrow">→</div>
+    </div>
+
+    <div class="servico-card">
+      <span class="servico-num">03</span>
+      <svg class="servico-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+      </svg>
+      <h3>PRODUÇÃO<br>AUDIOVISUAL</h3>
+      <p>Vídeos imobiliários de alto impacto que convertem visualizações em agendamentos e visitas.</p>
+      <div class="servico-arrow">→</div>
+    </div>
+
+    <div class="servico-card">
+      <span class="servico-num">04</span>
+      <svg class="servico-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+      </svg>
+      <h3>TRÁFEGO<br>PAGO</h3>
+      <p>Gestão de campanhas no Facebook e Instagram Ads com foco em geração de leads qualificados para vendas reais.</p>
+      <div class="servico-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo">
+  <p class="section-label reveal">↳ Processo</p>
+  <h2 class="section-title reveal">MÉTODO<br><span style="color:var(--accent)">VIRTUS 360°</span></h2>
+
+  <div class="metodo-container">
+    <div class="metodo-steps">
+      <div class="metodo-step reveal">
+        <div class="step-indicator">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>Posicionamento</h4>
+          <p>Definimos quem você é, para quem fala e como se diferencia. Construímos a base estratégica que tudo mais depende.</p>
+        </div>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-indicator">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>Conteúdo</h4>
+          <p>Criamos calendários editoriais e peças que educam, engajam e constroem autoridade de forma consistente.</p>
+        </div>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-indicator">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>Produção Audiovisual</h4>
+          <p>Vídeos e materiais visuais de alto nível que amplificam sua mensagem e fortalecem a identidade da marca.</p>
+        </div>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-indicator">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-content">
+          <h4>Tráfego Pago</h4>
+          <p>Distribuição inteligente do conteúdo via anúncios pagos, maximizando alcance e gerando leads com intenção de compra.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="metodo-visual">
+      <div class="wheel-container">
+        <svg class="wheel-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="160" r="155" stroke="rgba(26,255,140,0.08)" stroke-width="1"/>
+          <circle cx="160" cy="160" r="120" stroke="rgba(26,255,140,0.12)" stroke-width="1" stroke-dasharray="8 6"/>
+          <circle cx="160" cy="160" r="80" stroke="rgba(26,255,140,0.18)" stroke-width="1"/>
+
+          <!-- Segments -->
+          <path d="M160 160 L160 40 A120 120 0 0 1 264 220 Z" fill="rgba(26,255,140,0.04)" stroke="rgba(26,255,140,0.15)" stroke-width="0.5"/>
+          <path d="M160 160 L264 220 A120 120 0 0 1 56 220 Z" fill="rgba(22,89,77,0.08)" stroke="rgba(26,255,140,0.15)" stroke-width="0.5"/>
+          <path d="M160 160 L56 220 A120 120 0 0 1 160 40 Z" fill="rgba(16,64,55,0.06)" stroke="rgba(26,255,140,0.15)" stroke-width="0.5"/>
+
+          <!-- Labels -->
+          <text x="195" y="100" fill="rgba(26,255,140,0.6)" font-family="Bungee, cursive" font-size="9" letter-spacing="1">POSIC.</text>
+          <text x="215" y="215" fill="rgba(26,255,140,0.6)" font-family="Bungee, cursive" font-size="9" letter-spacing="1">TRÁFEGO</text>
+          <text x="60" y="215" fill="rgba(26,255,140,0.6)" font-family="Bungee, cursive" font-size="9" letter-spacing="1">CONTEÚDO</text>
+          <text x="95" y="95" fill="rgba(26,255,140,0.6)" font-family="Bungee, cursive" font-size="9" letter-spacing="1">VÍDEO</text>
+
+          <!-- Dots at segment tips -->
+          <circle cx="160" cy="40" r="4" fill="var(--accent)" opacity="0.8"/>
+          <circle cx="264" cy="220" r="4" fill="var(--accent)" opacity="0.8"/>
+          <circle cx="56" cy="220" r="4" fill="var(--accent)" opacity="0.8"/>
+        </svg>
+        <div class="wheel-center">
+          <div class="wheel-center-label">VIRTUS</div>
+          <div class="wheel-center-sub">360°</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <p class="section-label reveal">↳ Por que a Virtus</p>
+  <h2 class="section-title reveal">DIFERENCIAIS<br>QUE IMPORTAM</h2>
+
+  <div class="dif-grid">
+    <div class="dif-card">
+      <h3>NICHO EXCLUSIVO</h3>
+      <p>100% focada no mercado imobiliário. Não somos uma agência genérica — somos especialistas no seu segmento.</p>
+    </div>
+    <div class="dif-card">
+      <h3>AUDIOVISUAL PREMIUM</h3>
+      <p>Produção técnica de alto nível que diferencia visualmente seu posicionamento da concorrência.</p>
+    </div>
+    <div class="dif-card">
+      <h3>INTEGRAÇÃO TOTAL</h3>
+      <p>Branding, conteúdo e tráfego pago funcionando em conjunto — não em silos separados.</p>
+    </div>
+    <div class="dif-card">
+      <h3>FOCO EM VENDAS</h3>
+      <p>Cada decisão é orientada por resultados mensuráveis. Não trabalhamos com métricas de vaidade.</p>
+    </div>
+    <div class="dif-card">
+      <h3>TRANSPARÊNCIA TOTAL</h3>
+      <p>Comunicação clara, relatórios honestos e processos abertos. Você sabe exatamente o que está acontecendo.</p>
+    </div>
+    <div class="dif-card">
+      <h3>TECNOLOGIA ATUAL</h3>
+      <p>Utilizamos as ferramentas e técnicas mais modernas para garantir que você esteja sempre à frente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <p class="section-label reveal">↳ A empresa</p>
+  <h2 class="section-title reveal">QUEM É A<br>VIRTUS?</h2>
+
+  <div class="sobre-grid">
+    <div class="sobre-text reveal">
+      <p>A <strong>Virtus</strong> nasceu com um propósito claro: <strong>transformar a forma como corretores e imobiliárias se posicionam no digital</strong>. Acreditamos que presença online não é sobre postar todo dia — é sobre construir autoridade.</p>
+      <p>Combinamos <strong>estratégia, identidade e performance</strong> para criar um posicionamento digital que vai além da estética e converte seguidores em clientes reais. Nosso objetivo é ser a principal agência de marketing imobiliário de Goiás.</p>
+      <p>Cada projeto que tocamos tem o mesmo fim: <strong>vendas reais para o seu negócio.</strong></p>
+      <div class="sobre-values">
+        <span class="valor-tag">Resultados</span>
+        <span class="valor-tag">Equipe</span>
+        <span class="valor-tag">Especialização</span>
+        <span class="valor-tag">Tecnologia</span>
+        <span class="valor-tag">Transparência</span>
+        <span class="valor-tag">Clareza</span>
+      </div>
+    </div>
+
+    <div class="sobre-visual reveal">
+      <div class="arq-block">
+        <h4>O SÁBIO</h4>
+        <p>Conhecimento profundo do mercado. Estratégia antes de qualquer execução. Orientamos você com base em dados e experiência real do setor imobiliário.</p>
+      </div>
+      <div class="arq-block">
+        <h4>O GOVERNANTE</h4>
+        <p>Liderança, controle e autoridade. Sua marca posicionada como referência premium, conduzindo seus clientes ao crescimento consistente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-marquee-wrap">
+    <div class="cta-marquee">
+      <span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span>
+      <span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span><span>VIRTUS&nbsp;</span>
+    </div>
+  </div>
+
+  <h2 class="reveal">SEU PRÓXIMO<br><span>CLIENTE</span><br>TE ESPERA.</h2>
+  <p class="reveal">Chega de perfil parado. Vamos transformar sua presença digital em um canal de vendas ativo — agora.</p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/5562998652391" class="btn-primary">Falar no WhatsApp</a>
+    <a href="mailto:contato@virtus.ag" class="btn-ghost">Enviar e-mail</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VIRT<span>U</span>S</div>
+  <p class="footer-copy">© 2025 Virtus Agência de Marketing Imobiliário · Goiânia, GO</p>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, delay * 150);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    observer.observe(el);
+  });
+
+  // PROBLEMA items stagger
+  const pObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.problema-item');
+        items.forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 150);
+        });
+        pObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const problemaSection = document.querySelector('.problema-items');
+  if (problemaSection) pObserver.observe(problemaSection);
+
+  // DIFERENCIAIS stagger
+  const difObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll('.dif-card');
+        cards.forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 100);
+        });
+        difObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const difGrid = document.querySelector('.dif-grid');
+  if (difGrid) difObserver.observe(difGrid);
+
+  // NAV shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(0,13,9,0.97)';
+      nav.style.padding = '1rem 4rem';
+    } else {
+      nav.style.background = '';
+      nav.style.padding = '';
+    }
+  });
+</script>
+</body>
+</html>
